@@ -11,7 +11,7 @@ Guess the **release year** of a video game from its cover art.
 3. Set the year and hit **Check**:
    - correct → streak goes up, next game loads;
    - wrong → game over, the defeat screen shows the **leaderboard**.
-4. The leaderboard is stored server-side in `leaderboard.json`.
+4. The leaderboard is stored locally in the browser (`localStorage`), keeping each player's best run.
 
 The goal is a fast, repeatable, shareable arcade game: keep the streak alive as long as you can, then beat your record or someone else's.
 
@@ -34,21 +34,28 @@ npm install
 npm run dev      # dev  -> http://localhost:5173
 ```
 
-Production (adapter-node):
+Static build (adapter-static):
 
 ```bash
-npm run build
-node build       # start the compiled server
+npm run build    # output in build/
+npm run preview  # preview the static build locally
 ```
+
+## Deployment
+
+Fully static — no server. Deployed to **GitHub Pages** via `.github/workflows/deploy.yml`
+on every push to `main`. The workflow sets `BASE_PATH=/<repo>` so asset links work
+under `username.github.io/<repo>`. A `.nojekyll` file keeps Pages from stripping the
+`_app/` directory. Enable it once in **Settings → Pages → Source: GitHub Actions**.
 
 ## Structure
 
 - `src/routes/+page.svelte` — game UI and logic (phases: home / playing / lost).
+- `src/routes/+layout.js` — `prerender = true` (static site).
 - `src/lib/games.json` — game database (title / appid / year).
 - `src/lib/games.js` — loads the JSON, builds Steam cover URLs, random picker.
 - `src/lib/Leaderboard.svelte` — leaderboard component.
-- `src/lib/server/leaderboard.js` — read/write `leaderboard.json`.
-- `src/routes/api/leaderboard/+server.js` — leaderboard `GET`/`POST` API.
+- `src/lib/leaderboard-local.js` — leaderboard persisted in `localStorage`.
 
 ## TODO
 

@@ -23,9 +23,6 @@ vite.config.ts.timestamp-*
 .impeccable/
 PRODUCT.md
 
-# Runtime data
-leaderboard.json
-
 # Logs
 *.log
 npm-debug.log*

@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { fly, scale, fade } from 'svelte/transition';
 	import { games, pickGame, MIN_YEAR, MAX_YEAR } from '$lib/games.js';
+	import { getLeaderboard, addScore } from '$lib/leaderboard-local.js';
 	import Leaderboard from '$lib/Leaderboard.svelte';
 
 	// Fasi: 'home' | 'playing' | 'lost'
@@ -72,29 +73,14 @@
 		await submitScore();
 	}
 
-	async function submitScore() {
+	function submitScore() {
 		submitting = true;
 		try {
-			const res = await fetch('/api/leaderboard', {
-				method: 'POST',
-				headers: { 'content-type': 'application/json' },
-				body: JSON.stringify({ name: playerName.trim(), score: streak })
-			});
-			if (res.ok) leaderboard = await res.json();
-			else leaderboard = await fetchLeaderboard();
+			leaderboard = addScore(playerName.trim(), streak);
 		} catch {
-			leaderboard = await fetchLeaderboard();
+			leaderboard = getLeaderboard();
 		} finally {
 			submitting = false;
-		}
-	}
-
-	async function fetchLeaderboard() {
-		try {
-			const res = await fetch('/api/leaderboard');
-			return res.ok ? await res.json() : [];
-		} catch {
-			return [];
 		}
 	}
 
