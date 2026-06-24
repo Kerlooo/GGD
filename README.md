@@ -54,3 +54,11 @@ node build       # start the compiled server
 - [ ] **Language selection** — let the player pick the UI language (i18n).
 - [ ] **Standalone dashboard page** — a dedicated route for stats / leaderboard, separate from the game flow.
 - [ ] **Credits page** — page crediting sources, tools, and the AI-built nature of the project.
+
+## License
+
+MIT, with an additional attribution term — see [LICENSE](LICENSE).
+
+You may use, modify, and redistribute the code freely, but any copy or fork
+must keep the work attributed to **kerlo** as the original creator of GGD.
+
