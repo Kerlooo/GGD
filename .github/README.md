@@ -17,15 +17,15 @@ The goal is a fast, repeatable, shareable arcade game: keep the streak alive as 
 
 ## Where the games come from
 
-The game dataset lives in `src/lib/games.js`. Each entry is a title, a Steam **appid**, and a release **year**:
+The game database is a JSON file at `src/lib/games.json` (~125 titles). Each entry is a title, a Steam **appid**, and the original release **year**:
 
-```js
-{ title: 'Half-Life 2', appid: 220, year: 2004 }
+```json
+{ "title": "Half-Life 2", "appid": 220, "year": 2004 }
 ```
 
 Cover art is pulled automatically from **Steam's public library art CDN** using the `appid` — no images are bundled in the repo. If a game has no cover on Steam, the app renders a fallback with the title.
 
-To add a game, append an object to `raw` in `src/lib/games.js`.
+To add a game, append an entry to `src/lib/games.json`. `src/lib/games.js` loads that JSON, builds the cover URL, and exposes the random picker.
 
 ## Run
 
@@ -44,7 +44,8 @@ node build       # start the compiled server
 ## Structure
 
 - `src/routes/+page.svelte` — game UI and logic (phases: home / playing / lost).
-- `src/lib/games.js` — game dataset; covers from Steam library art.
+- `src/lib/games.json` — game database (title / appid / year).
+- `src/lib/games.js` — loads the JSON, builds Steam cover URLs, random picker.
 - `src/lib/Leaderboard.svelte` — leaderboard component.
 - `src/lib/server/leaderboard.js` — read/write `leaderboard.json`.
 - `src/routes/api/leaderboard/+server.js` — leaderboard `GET`/`POST` API.
