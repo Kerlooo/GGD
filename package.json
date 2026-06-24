@@ -1,0 +1,25 @@
+{
+  "name": "ggd",
+  "version": "1.0.0",
+  "description": "Guess Game Date - indovina l'anno di uscita di un videogioco",
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-node": "^5.5.6",
+    "@sveltejs/adapter-vercel": "^6.3.4",
+    "@sveltejs/kit": "^2.67.0",
+    "@sveltejs/vite-plugin-svelte": "^7.1.2",
+    "svelte": "^5.56.4",
+    "vite": "^8.1.0"
+  },
+  "overrides": {
+    "cookie": "^0.7.0"
+  },
+  "allowScripts": {
+    "esbuild@0.21.5": true
+  }
+}

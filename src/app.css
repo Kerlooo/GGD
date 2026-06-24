@@ -1,0 +1,100 @@
+:root {
+	/* ── Arcade Print palette (OKLCH) ───────────────────────────────
+	   Bright cool paper, heavy ink, electric blue / hot coral / gold.
+	   The mood lives in the ink + brand colors, not in a tinted bg. */
+	--paper: oklch(0.972 0.006 250);
+	--paper-2: oklch(0.998 0.002 250); /* raised stock: inputs, chips */
+	--surface: oklch(0.945 0.012 250); /* panels */
+	--ink: oklch(0.19 0.03 264); /* near-black, faint blue */
+	--ink-soft: oklch(0.34 0.03 264);
+	--muted: oklch(0.47 0.025 264);
+
+	--blue: oklch(0.55 0.165 248); /* electric blue, primary */
+	--blue-deep: oklch(0.42 0.16 252); /* blue as ink on paper */
+	--coral: oklch(0.62 0.2 27); /* hot coral, action / danger */
+	--coral-deep: oklch(0.5 0.18 28);
+	--gold: oklch(0.72 0.14 75); /* score / streak */
+	--gold-deep: oklch(0.55 0.12 70); /* gold as text on paper */
+	--good: oklch(0.6 0.16 152); /* correct */
+	--good-deep: oklch(0.46 0.13 153);
+
+	--on-fill: oklch(0.99 0.004 250); /* text on saturated fills */
+
+	/* Hard offset shadow = screenprint misregistration (no blur). */
+	--off: 6px 6px 0;
+	--off-sm: 4px 4px 0;
+	--off-lg: 9px 9px 0;
+
+	--radius: 6px;
+	--border: 2.5px;
+	--border-heavy: 4px;
+
+	/* Snappy, mechanical — no bounce. */
+	--ease: cubic-bezier(0.16, 1, 0.3, 1); /* expo-out */
+	--ease-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+	--font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+	--font-body: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+
+	/* z-index scale */
+	--z-base: 1;
+	--z-hud: 10;
+	--z-banner: 20;
+	--z-toast: 30;
+
+	font-family: var(--font-body);
+	color-scheme: light;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	min-height: 100%;
+}
+
+body {
+	color: var(--ink);
+	background-color: var(--paper);
+	/* Halftone, with measure: a faint blue dot screen fixed behind everything. */
+	background-image:
+		radial-gradient(oklch(0.55 0.165 248 / 0.06) 1.4px, transparent 1.6px),
+		radial-gradient(oklch(0.62 0.2 27 / 0.04) 1.4px, transparent 1.6px);
+	background-size:
+		22px 22px,
+		22px 22px;
+	background-position:
+		0 0,
+		11px 11px;
+	background-attachment: fixed;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+button {
+	font-family: inherit;
+	cursor: pointer;
+}
+
+button:disabled {
+	cursor: not-allowed;
+}
+
+:focus-visible {
+	outline: 3px solid var(--blue);
+	outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.001ms !important;
+	}
+}
