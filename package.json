@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Guess Game Date - indovina l'anno di uscita di un videogioco",
   "author": "kerlo",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "SEE LICENSE IN .github/LICENSE",
   "type": "module",
   "scripts": {
     "dev": "vite dev",
